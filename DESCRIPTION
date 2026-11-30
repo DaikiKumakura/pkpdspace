@@ -1,0 +1,30 @@
+Package: pkpdspace
+Title: Simulation and Exploration of PK/PD Spaces
+Version: 0.0.5
+Authors@R: person("Daiki", "Kumakura", role = c("aut", "cre"), email = "55353329+DaikiKumakura@users.noreply.github.com")
+Description: Constructs virtual pharmacokinetic and pharmacodynamic profiles
+    without drug, target or modality labels, compares responses to dosing
+    regimens in dimensionless coordinates, and maps empirical drug evidence
+    onto the simulated space with explicit uncertainty. Intended for
+    methodological research and exploratory comparison of dosing strategies,
+    not for clinical dosing or regulatory decisions.
+License: GPL (>= 3)
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends:
+    R (>= 4.5.0)
+Imports:
+    stats,
+    utils
+Suggests:
+    ggplot2,
+    knitr,
+    randtoolbox,
+    rmarkdown,
+    rxode2,
+    testthat (>= 3.0.0),
+    withr,
+    xgboost
+Config/testthat/edition: 3
+VignetteBuilder: knitr

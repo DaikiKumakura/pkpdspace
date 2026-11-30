@@ -1,0 +1,4 @@
+"estimator","mean_lpd","se","folds","route","n_drugs"
+"independent_normals",-4.01665517519835,0.0551352515082655,50,"Intravenous",156
+"sample_covariance",-4.01851591729065,0.0564604482698958,50,"Intravenous",156
+"shrinkage_covariance",-4.04884870760545,0.062963742908291,50,"Intravenous",156

@@ -1,0 +1,51 @@
+---
+title: "Real evidence and mapping"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Real evidence and mapping}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(pkpdspace)
+```
+
+Real-drug summaries are mapped onto a label-free virtual library afterwards
+("simulate first, annotate later"). The package does not download or redistribute
+data. `import_frdb()` reads files you obtained yourself from the NCATS Fast Response
+Database (check its terms of use); the example below uses a **synthetic** table with
+the same columns so that it runs offline.
+
+## Mapping one drug (synthetic example)
+
+```{r map}
+lib <- pk_library(20000, seed = 1)
+truth <- data.frame(CL = 10, V = 50, ka = 2, F = 0.6)         # synthetic "drug"
+s <- pkpdspace:::pk_summaries(truth, "oral")   # internal helper, only to build a synthetic example
+dose <- 100
+ev <- structure(list(summaries = data.frame(
+  drug_id = "synthetic-1", drug_name = "synthetic", unii = NA, route = "Oral", schedule = "SINGLE",
+  dose_mg = dose, dose_basis = "absolute", auc_type = "∞", cmax_mg_per_l = s$cmax_per_dose * dose,
+  auc_mg_h_per_l = s$auc_per_dose * dose, thalf_h = s$thalf, source_uri = NA)), class = "pkpd_evidence")
+m <- map_drug(ev, "synthetic-1", "Oral", lib)
+m
+m$parameters$CL_F    # 5 / 50 / 95 %; the truth CL/F is 10 / 0.6 = 16.7 L/h
+```
+
+After oral dosing only the apparent quantities CL/F and V/F are identified, so the
+posterior for `F` is close to its prior and the half-life may reflect absorption
+(flip-flop); `m$flip_flop_mass` reports how much posterior mass has `ka < CL/V`.
+A drug is not mapped (`insufficient_evidence`, `out_of_support`, `not_identifiable`,
+`low_effective_sample_size`) when the data do not support it.
+
+## What was found on real data
+
+Numbers from the development runs (`validation/STAGE-C.md`, `validation/STAGE-D.md`; scripts
+in `workflows/`) are kept in the repository, not recomputed here because the data cannot be
+redistributed. In short: of 3,079 drugs in the FRDB table, 1,309 could be mapped on oral
+data with an identified apparent clearance; on a hold-out of Cmax the mapping beat a
+population-median baseline (log RMSE 1.11 against 1.85) but its 90% intervals covered 71%
+of observations; on two individual time-course sets (theophylline, warfarin) it did **not**
+beat a population-profile baseline.

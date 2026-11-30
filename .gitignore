@@ -1,0 +1,10 @@
+.Rhistory
+.RData
+docs/
+doc/
+Meta/
+*.Rcheck/
+*.tar.gz
+workflows/out/
+workflows/data-cache/
+validation/results/*.rds

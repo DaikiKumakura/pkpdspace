@@ -1,0 +1,4 @@
+drug_id,parameter,value,unit,species,population,route,evidence_type,source_uri,locator
+synthetic-A,CL,5,L/h,human,healthy,iv_bolus,synthetic,,
+synthetic-A,V,40,L,human,healthy,iv_bolus,synthetic,,
+synthetic-B,thalf,12,h,human,healthy,oral,synthetic,,

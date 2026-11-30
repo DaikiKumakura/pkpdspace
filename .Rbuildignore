@@ -1,0 +1,17 @@
+^design$
+^validation$
+^workflows$
+^analysis$
+^data-raw$
+^site-integration$
+^\.git$
+^\.github$
+^LICENSE\.md$
+^CITATION\.cff$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^.*\.Rproj$
+^doc$
+^Meta$
+^outputs$

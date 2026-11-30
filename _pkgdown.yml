@@ -1,0 +1,22 @@
+url: ~
+template:
+  bootstrap: 5
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+articles:
+  - title: Getting started
+    contents: [pkpdspace]
+  - title: Real evidence & mapping
+    contents: [evidence-and-mapping]
+reference:
+  - title: Models and regimens
+    contents: [regimen, regimen_set, pkpd_model, supported_models, available_models, simulate_profile]
+  - title: Parameter-space design and simulation
+    contents: [parameter_space, sample_space, simulate_space, extract_features]
+  - title: Regimen comparison and dimensionless analysis
+    contents: [compare_regimens, dimensionless, phase_diagram, plot.pkpd_phase]
+  - title: Evidence and mapping
+    contents: [import_frdb, import_curated, import_adme_assay, import_timecourse, audit_evidence, evidence_type_levels, pk_library, map_drug, map_drugs, annotate_drugs, map_subject, evaluate_timecourse]
+  - title: Learning
+    contents: [fit_surrogate, predict.pkpd_surrogate, drug_pk_table, fit_empirical_prior, evaluate_empirical_prior]

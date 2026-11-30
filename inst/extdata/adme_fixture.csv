@@ -1,0 +1,3 @@
+compound_id,endpoint,value,unit,species,system,source_uri,evidence_type
+synthetic-1,fu_plasma,0.12,fraction,human,plasma,,synthetic
+synthetic-2,fu_plasma,0.55,fraction,human,plasma,,synthetic

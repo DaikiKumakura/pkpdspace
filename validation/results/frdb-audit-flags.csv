@@ -1,0 +1,6 @@
+"flag","rows"
+"nonpositive_cmax",5
+"nonpositive_auc",1
+"nonpositive_thalf",0
+"thalf_gt_1000h",20
+"dose_mg_nonpositive",0

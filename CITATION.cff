@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "pkpdspace: Simulation and Exploration of PK/PD Spaces"
+authors:
+  - family-names: Kumakura
+    given-names: Daiki
+version: "0.0.5"
+license: GPL-3.0-or-later
+abstract: >-
+  An R package for constructing virtual pharmacokinetic and pharmacodynamic profiles without drug, target or modality labels, comparing dosing regimens at equal total dose, and mapping real-drug summaries onto the virtual space afterwards with explicit uncertainty and abstention. Development version; not released, no DOI.
+keywords:
+  - "pharmacometrics"
+  - "PK/PD"
+  - "dosing regimens"
+  - "R package"

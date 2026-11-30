@@ -1,0 +1,23 @@
+"quantity","unit","rows"
+"auc","ng × eq × h/mL",14
+"cmax","ng × eq/mL",14
+"auc","ng × h/g",6
+"cmax","ng/g",6
+"cmax","pmol/g",6
+"cmax","μg/g",6
+"auc","pmol × h/g",4
+"cmax","ng × eq/g",3
+"cmax","μg × eq/mL",3
+"auc","mg × h/L per 1.73 m²",2
+"auc","ng × eq × h/g",2
+"cmax","unit/mL",2
+"auc","mg × h/g",1
+"cmax","mg/g",1
+"cmax","mg/kg",1
+"auc","ng × week/mg",1
+"auc","ng × week/mL",1
+"auc","nM × h/kg",1
+"cmax","pg × eq/mL",1
+"auc","μg × eq × h/mL",1
+"auc","μg × h/g",1
+"cmax","μU/mL",1

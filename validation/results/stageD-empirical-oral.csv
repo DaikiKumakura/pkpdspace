@@ -1,0 +1,4 @@
+"estimator","mean_lpd","se","folds","route","n_drugs"
+"independent_normals",-3.84263198221222,0.0126087280198932,50,"Oral",909
+"sample_covariance",-3.7888253285905,0.0121117378745924,50,"Oral",909
+"shrinkage_covariance",-3.78894802021091,0.0119271857617484,50,"Oral",909

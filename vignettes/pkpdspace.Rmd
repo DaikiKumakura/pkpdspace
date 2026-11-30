@@ -1,0 +1,58 @@
+---
+title: "Getting started with pkpdspace"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with pkpdspace}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4)
+library(pkpdspace)
+```
+
+pkpdspace builds virtual PK/PD profiles without drug, target or modality labels,
+compares dosing regimens at equal total dose, and maps real-drug summaries onto the
+virtual space afterwards. It is for methodological research, not clinical dosing.
+Units are h, L, mg and mg/L. All values below are synthetic.
+
+## One virtual drug, two regimens
+
+```{r regimens}
+model <- pkpd_model(pk = "one_compartment", pd = "direct_emax")
+par <- c(CL = 2, V = 20, EC50 = 0.5, hill = 1)
+qd  <- regimen(amount = 24, interval = 24, n = 14)
+bid <- regimen(amount = 12, interval = 12, n = 28)
+rbind(qd = dimensionless(model, par, qd)$regimen[c("alpha", "beta", "mean_effect")],
+      bid = dimensionless(model, par, bid)$regimen[c("alpha", "beta", "mean_effect")])
+```
+
+`alpha` is the elimination rate times the dosing interval and `beta` the dose per
+administration relative to `V * EC50`. With `hill = 1` the effect is concave in
+concentration, so the more frequent regimen has the higher mean steady-state effect.
+
+## Phase diagram
+
+```{r phase}
+pd <- phase_diagram(n = 30)
+plot(pd)
+```
+
+The diagram is computed from the closed-form steady state of a repeated intravenous
+bolus (equal dose rate); it is a theoretical map, not a map of real drugs.
+
+## A small virtual space
+
+```{r space, eval = requireNamespace("randtoolbox", quietly = TRUE)}
+sp <- parameter_space(model, ranges = list(CL = c(0.2, 20), V = c(5, 50), EC50 = c(0.05, 5)),
+                      fixed = c(hill = 1))
+drugs <- sample_space(sp, n = 64, seed = 1)
+regs <- regimen_set(qd = qd, bid = bid)
+res <- simulate_space(drugs, regs, window = c(168, 336), threshold = 0.5)
+table(res$status)
+cmp <- compare_regimens(res, reference = "qd")
+head(cmp)
+```
+
+Sampling distributions are exploration designs, not distributions of real drugs.
