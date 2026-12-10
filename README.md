@@ -5,14 +5,14 @@
 **Simulation and exploration of PK/PD spaces: compare dosing strategies across whole families of PK/PD models.**
 
 > [!WARNING]
-> Early release (0.1.0); not on CRAN or R-universe. For methodological
+> Early release (0.1.0); not on CRAN. For methodological
 > research and exploratory comparison of dosing strategies only; not a clinical dosing or regulatory decision tool.
 
 ## Installation
 
 ```r
-# install.packages("remotes")
-remotes::install_github("DaikiKumakura/pkpdspace")
+install.packages("pkpdspace", repos = c("https://daikikumakura.r-universe.dev", "https://cloud.r-project.org"))
+# or: remotes::install_github("DaikiKumakura/pkpdspace")
 ```
 
 ## Quick start
