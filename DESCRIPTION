@@ -9,7 +9,7 @@ Description: Constructs virtual pharmacokinetic and pharmacodynamic profiles
     methodological research and exploratory comparison of dosing strategies,
     not for clinical dosing or regulatory decisions.
 License: GPL (>= 3)
-URL: https://github.com/DaikiKumakura/pkpdspace
+URL: https://daikikumakura.github.io/pkpdspace/, https://github.com/DaikiKumakura/pkpdspace
 BugReports: https://github.com/DaikiKumakura/pkpdspace/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
