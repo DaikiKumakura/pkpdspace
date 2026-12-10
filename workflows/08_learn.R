@@ -2,7 +2,7 @@
 # Stage D: T1 surrogate, T2 empirical prior, T3 inverse-mapping calibration.
 # Inputs : workflows/out/surrogate/<structure>/{drugs.rds, chunk_*.rds}, workflows/data-cache/ncats/extracted/frdb
 # Outputs: validation/results/stageD-*.csv
-# Decision thresholds are set here, before any evaluation (design/decisions.md 12):
+# Decision thresholds are set here, before any evaluation:
 #   surrogate adopted for a structure/feature only if held-out RMSE (log scale) is <= 0.5 x the linear baseline's AND
 #   prediction is >= 5x faster than the simulator at equal n; otherwise it is reported as not adopted.
 suppressMessages(if (file.exists("DESCRIPTION")) pkgload::load_all(".", quiet = TRUE) else library(pkpdspace))

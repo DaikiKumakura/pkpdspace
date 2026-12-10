@@ -8,7 +8,6 @@ Share of virtual drugs above the threshold (time above / mean effect / either): 
 Median |relative mean-effect difference| for alpha_qd <= 1 was at most 0.20% in all four mechanisms; for alpha_qd above 10 it was 55.3%, 7.4%, 46.0% and 0.85%.
 Real-drug overlay (PK coordinate only; 1,994 FRDB drugs with a half-life): 44.5% have alpha_qd > 3. No PD coordinate exists for these drugs, so no real-drug claim about frequency is made.
 Equation (1) agrees with `steady_state_bolus()` (0.4488198 in the checked example).
-Draft article (English and Japanese, unpublished): `design/writing-draft/`.
 
 ## Release preparation (nothing published)
 Vignettes `pkpdspace` and `evidence-and-mapping`; `_pkgdown.yml`; `CITATION.cff` (no DOI); `site-integration/` (site registry entry proposal, data manifest with sha256, model manifest, release checklist). No repository, tag, release, DOI, R-universe or CRAN entry exists; the site was not modified.

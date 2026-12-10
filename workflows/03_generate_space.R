@@ -5,7 +5,7 @@
 #
 # Labels-free: structures are identified by mechanism; no drug, target or modality
 # information enters the design. The design ranges are stress-test ranges in
-# dimensionless form (see design/decisions.md), not distributions of real drugs.
+# dimensionless form, not distributions of real drugs.
 # Inputs : config file (a list `config`), seed.   Outputs: <out>/<structure>/chunk_*.rds, manifest.rds,
 #          <out>/features.rds (all structures), <out>/run-manifest.rds, <out>/session-info.txt.
 # Re-running with the same --out resumes unfinished chunks and never duplicates finished ones.

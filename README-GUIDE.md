@@ -25,10 +25,5 @@ Results are in [`validation/`](validation/) ([STAGE-C](validation/STAGE-C.md), [
 
 ## Data
 
-The package never downloads or redistributes data; see [`design/data-terms.md`](design/data-terms.md). Fixtures in
+The package never downloads or redistributes data; see [DATA_SOURCES.md](DATA_SOURCES.md). Fixtures in
 `inst/extdata/` are synthetic.
-
-## Design records
-
-Development plan, acceptance record and design decisions: [`design/PLAN.md`](design/PLAN.md),
-[`design/decisions.md`](design/decisions.md).

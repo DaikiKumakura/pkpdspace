@@ -3,7 +3,7 @@
 Stage E (research and release preparation), development version. Not released.
 
 * Vignettes (`pkpdspace`, `evidence-and-mapping`), `_pkgdown.yml`, `CITATION.cff`.
-* `workflows/10_frequency_study.R` and `config/frequency.R`: dosing-frequency case study; draft article in `design/writing-draft/`.
+* `workflows/10_frequency_study.R` and `config/frequency.R`: dosing-frequency case study.
 * `site-integration/`: site registry entry proposal, data and model manifests, release checklist. The site itself was not changed.
 
 # pkpdspace 0.0.4

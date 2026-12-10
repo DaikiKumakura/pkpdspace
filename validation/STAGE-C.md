@@ -5,7 +5,7 @@ All numbers are outputs in `validation/results/`.
 ## FRDB coverage (frdb-audit-*.csv)
 13,455 rows, 3,079 drugs (all Homo sapiens); Cmax 11,358 rows, AUC 11,054, half-life 9,195, all three 7,798; 1,577 rows have per-kg or per-m2 doses (not converted); 36 duplicated rows; 20 half-lives above 1,000 h and 5 non-positive Cmax flagged, not removed.
 
-## Oral summary mapping (frdb-oral-mapping.csv)
+## Oral summary mapping (per-drug table not distributed; see DATA_SOURCES.md)
 Of 3,079 drugs: ok 1,309; insufficient evidence 1,567; out of support 66; not identifiable 134; low ESS 3 (abstentions kept in the table).
 
 ## Hold-out of Cmax (300 drugs; Cmax withheld, predicted from AUC + half-life)

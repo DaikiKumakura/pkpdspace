@@ -1,12 +1,13 @@
 #!/usr/bin/env Rscript
 # Figures for the two articles on real-drug mapping and surrogate evaluation (Okabe-Ito palette).
-# Inputs: validation/results/{frdb-holdout-cmax,timecourse-theophylline,timecourse-warfarin,stageD-surrogate-compare}.csv
+# Inputs: workflows/data-cache/derived/frdb-holdout-cmax.csv (local only), validation/results/{timecourse-theophylline,timecourse-warfarin,stageD-surrogate-compare}.csv
 # Outputs: outputs/figures/map-fig1-holdout-cmax.png, map-fig2-timecourse.png, sur-fig1-rmse-ratio.png
 suppressMessages(library(ggplot2))
 r <- "validation/results"; fig <- "outputs/figures"; dir.create(fig, FALSE, TRUE)
 ok <- c(blue = "#0072B2", vermillion = "#D55E00", green = "#009E73", orange = "#E69F00")
-if (file.exists(file.path(r, "frdb-holdout-cmax.csv"))) {
-h <- read.csv(file.path(r, "frdb-holdout-cmax.csv"))
+hf <- "workflows/data-cache/derived/frdb-holdout-cmax.csv"
+if (file.exists(hf)) {
+h <- read.csv(hf)
 h$status <- factor(h$status, c("ok", "not_identifiable"))
 p1 <- ggplot(h, aes(observed_cmax_per_dose, pred_p50, colour = status)) +
   geom_abline(slope = 1, intercept = 0, colour = "grey30") +

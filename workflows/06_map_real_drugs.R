@@ -2,9 +2,11 @@
 # Stage C evaluation on real data.
 # Inputs : workflows/data-cache/ncats/extracted/frdb (FRDB, not redistributed),
 #          workflows/data-cache/nlmixr2data (CRAN nlmixr2data data files).
-# Outputs: validation/results/frdb-audit-*.csv, frdb-oral-mapping.csv, frdb-holdout-cmax*.csv, timecourse-*.csv
+# Outputs: validation/results/frdb-audit-*.csv, frdb-holdout-cmax-summary.csv, timecourse-*.csv;
+# per-drug FRDB tables (frdb-oral-mapping.csv, frdb-holdout-cmax.csv) go to workflows/data-cache/ (not redistributed)
 suppressMessages(if (file.exists("DESCRIPTION")) pkgload::load_all(".", quiet = TRUE) else library(pkpdspace))
 seed <- 20261126L; n_lib <- 100000L; out <- "validation/results"; dir.create(out, FALSE, TRUE)
+priv <- "workflows/data-cache/derived"; dir.create(priv, FALSE, TRUE)  # per-drug FRDB tables, not redistributed
 ev <- import_frdb("workflows/data-cache/ncats/extracted/frdb"); a <- audit_evidence(ev)
 for (nm in names(a)) utils::write.csv(a[[nm]], file.path(out, sprintf("frdb-audit-%s.csv", nm)), row.names = FALSE)
 lib <- pk_library(n_lib, seed = seed)
@@ -12,7 +14,7 @@ cat("rows", nrow(ev$summaries), "drugs", length(unique(ev$summaries$drug_id)), "
 
 # 1. Oral mapping for all drugs (abstentions retained)
 m <- annotate_drugs(map_drugs(ev, "Oral", library = lib), ev)
-utils::write.csv(m, file.path(out, "frdb-oral-mapping.csv"), row.names = FALSE)
+utils::write.csv(m, file.path(priv, "frdb-oral-mapping.csv"), row.names = FALSE)
 print(table(m$status))
 
 # 2. Hold-out of Cmax: drugs with AUC, Cmax and half-life; Cmax withheld and predicted from AUC + half-life.
@@ -31,7 +33,7 @@ h$log_err <- log(h$pred_p50 / h$observed_cmax_per_dose)
 h$baseline <- vapply(seq_len(nrow(h)), function(i) stats::median(h$observed_cmax_per_dose[-i]), numeric(1))
 h$log_err_baseline <- log(h$baseline / h$observed_cmax_per_dose)
 h$covered90 <- h$observed_cmax_per_dose >= h$pred_p05 & h$observed_cmax_per_dose <= h$pred_p95
-utils::write.csv(h, file.path(out, "frdb-holdout-cmax.csv"), row.names = FALSE)
+utils::write.csv(h, file.path(priv, "frdb-holdout-cmax.csv"), row.names = FALSE)
 summ <- function(x) data.frame(n = nrow(x), log_rmse_map = sqrt(mean(x$log_err^2)), log_rmse_baseline = sqrt(mean(x$log_err_baseline^2)),
                                within_2fold_map = mean(abs(x$log_err) < log(2)), within_2fold_baseline = mean(abs(x$log_err_baseline) < log(2)), coverage90 = mean(x$covered90))
 r <- rbind(cbind(set = "all_evaluated", summ(h)), cbind(set = "status_ok_only", summ(h[h$status == "ok", ])))
