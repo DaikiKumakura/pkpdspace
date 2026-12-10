@@ -6,6 +6,7 @@ authors:
   - family-names: Kumakura
     given-names: Daiki
 version: "0.1.0"
+doi: 10.5281/zenodo.25039085
 date-released: "2026-12-10"
 repository-code: "https://github.com/DaikiKumakura/pkpdspace"
 license: GPL-3.0-or-later

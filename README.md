@@ -1,5 +1,7 @@
 # pkpdspace
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25039085.svg)](https://doi.org/10.5281/zenodo.25039085)
+
 **Simulation and exploration of PK/PD spaces: compare dosing strategies across whole families of PK/PD models.**
 
 > [!WARNING]
@@ -39,6 +41,10 @@ negligible, and where the time above an effect threshold moves the other way. Al
 Real-drug mapping beat a population-median baseline for a held-out Cmax, but its 90% intervals were too narrow and
 it did not beat a population-profile baseline on individual time courses. Published-model reproduction was not
 evaluated. Details: [README-GUIDE.md](README-GUIDE.md#validation).
+
+## Citation
+
+Kumakura, D. (2026). *pkpdspace* [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25039085](https://doi.org/10.5281/zenodo.25039085)
 
 ## License
 
