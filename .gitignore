@@ -9,3 +9,4 @@ workflows/out/
 workflows/data-cache/
 validation/results/*.rds
 design/
+site-integration/
