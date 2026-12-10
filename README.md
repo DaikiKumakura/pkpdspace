@@ -3,7 +3,7 @@
 **Simulation and exploration of PK/PD spaces: compare dosing strategies across whole families of PK/PD models.**
 
 > [!WARNING]
-> Development version 0.0.5, not released: no tag, no DOI, no CRAN or R-universe submission. For methodological
+> Early release (0.1.0); not on CRAN or R-universe. For methodological
 > research and exploratory comparison of dosing strategies only; not a clinical dosing or regulatory decision tool.
 
 ## Installation

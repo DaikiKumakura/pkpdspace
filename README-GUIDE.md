@@ -2,7 +2,7 @@
 
 [Back to README](README.md)
 
-## What is implemented (0.0.5)
+## What is implemented (0.1.0)
 
 - 5 PK and 5 PD/toxicity-proxy components (16 PD-bearing structures).
 - A randomly shifted Sobol design, chunked and resumable batch simulation.

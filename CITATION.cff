@@ -5,10 +5,12 @@ title: "pkpdspace: Simulation and Exploration of PK/PD Spaces"
 authors:
   - family-names: Kumakura
     given-names: Daiki
-version: "0.0.5"
+version: "0.1.0"
+date-released: "2026-12-10"
+repository-code: "https://github.com/DaikiKumakura/pkpdspace"
 license: GPL-3.0-or-later
 abstract: >-
-  An R package for constructing virtual pharmacokinetic and pharmacodynamic profiles without drug, target or modality labels, comparing dosing regimens at equal total dose, and mapping real-drug summaries onto the virtual space afterwards with explicit uncertainty and abstention. Development version; not released, no DOI.
+  An R package for constructing virtual pharmacokinetic and pharmacodynamic profiles without drug, target or modality labels, comparing dosing regimens at equal total dose, and mapping real-drug summaries onto the virtual space afterwards with explicit uncertainty and abstention.
 keywords:
   - "pharmacometrics"
   - "PK/PD"

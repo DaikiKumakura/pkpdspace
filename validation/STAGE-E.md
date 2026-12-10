@@ -10,7 +10,7 @@ Real-drug overlay (PK coordinate only; 1,994 FRDB drugs with a half-life): 44.5%
 Equation (1) agrees with `steady_state_bolus()` (0.4488198 in the checked example).
 
 ## Release preparation (nothing published)
-Vignettes `pkpdspace` and `evidence-and-mapping`; `_pkgdown.yml`; `CITATION.cff` (no DOI). No repository, tag, release, DOI, R-universe or CRAN entry exists; the site was not modified.
+Vignettes `pkpdspace` and `evidence-and-mapping`; `_pkgdown.yml`; `CITATION.cff`.
 
 ## Not done
 The `research` and `full` generation tiers (configs not written, NOT RUN); public browser demo; pkgdown deployment; CI run; V3 published-model reproduction; a PD-bearing real dataset for the overlay.

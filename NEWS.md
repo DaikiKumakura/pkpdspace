@@ -1,6 +1,13 @@
+# pkpdspace 0.1.0
+
+First release. Same code as the development version 0.0.5 (Stage E, research and release preparation).
+
+* `DATA_SOURCES.md`: data sources and terms. Per-drug FRDB tables are not distributed; only aggregate validation summaries are included.
+* CI on Linux, Windows and macOS.
+
 # pkpdspace 0.0.5
 
-Stage E (research and release preparation), development version. Not released.
+Stage E (research and release preparation), development version.
 
 * Vignettes (`pkpdspace`, `evidence-and-mapping`), `_pkgdown.yml`, `CITATION.cff`.
 * `workflows/10_frequency_study.R` and `config/frequency.R`: dosing-frequency case study.
